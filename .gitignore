@@ -10,11 +10,8 @@ venv/
 *.safetensors
 *.h5
 *.hdf5
-*.npz
-*.npy
 *.mat
-data/
-datasets/
+outputs/
 logs/
 runs/
 .idea/

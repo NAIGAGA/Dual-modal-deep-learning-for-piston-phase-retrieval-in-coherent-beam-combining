@@ -1,0 +1,21 @@
+array:
+  n_elements: 16
+  in_channels: 1
+
+model:
+  type: dm_resnet
+  widths: [128, 256, 512]
+  blocks_per_stage: [1, 1, 1]
+  stem_stride: 2
+  dropout: 0.1
+
+train:
+  loss: mse_sincos_twin
+  val_metric: twin_aware_rmse
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 256
+  epochs: 500
+  warmup_epochs: 5
+  early_stop_patience: 20
+  seed: 42

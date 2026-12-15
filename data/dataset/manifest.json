@@ -1,0 +1,229 @@
+{
+  "description": "Representative lossless float32 subset for Dual-Modal Piston Phase Retrieval in 16-element CBC (4x4 array, 128x128 focal-plane image).",
+  "schema": {
+    "sample_id": {
+      "shape": [
+        "N"
+      ],
+      "dtype": "int64",
+      "description": "Unique global sample index"
+    },
+    "image": {
+      "shape": [
+        "N",
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "description": "Power-normalized 128x128 focal-plane intensity image"
+    },
+    "cmd": {
+      "shape": [
+        "N",
+        15
+      ],
+      "dtype": "float32",
+      "description": "Known relative emitter phase commands in [-pi, pi) rad (element 0 is reference)"
+    },
+    "phase": {
+      "shape": [
+        "N",
+        15
+      ],
+      "dtype": "float32",
+      "description": "Ground-truth receive-equivalent relative piston phases in [-pi, pi) rad"
+    },
+    "D_over_r0": {
+      "shape": [
+        "N"
+      ],
+      "dtype": "float32",
+      "description": "Turbulence strength D/r0 in {0.0, 0.5, 1.0, 1.5, 2.0}"
+    }
+  },
+  "splits": {
+    "train": {
+      "num_shards": 16,
+      "num_samples": 4096,
+      "D_over_r0_counts": {
+        "0.0": 342,
+        "0.5": 684,
+        "1.0": 1026,
+        "1.5": 1024,
+        "2.0": 1020
+      },
+      "files": [
+        {
+          "path": "train/0000.npz",
+          "samples": 256,
+          "size_bytes": 13220966,
+          "sha256": "5a178afdb9e1b12c45ce62f3b5a84904cc13adb3b99141850824028cf9e34754"
+        },
+        {
+          "path": "train/0001.npz",
+          "samples": 256,
+          "size_bytes": 13246829,
+          "sha256": "b57355066824f8828a39cc40bd73e76e28dd57922e127c5a103fccedcdb6d26b"
+        },
+        {
+          "path": "train/0002.npz",
+          "samples": 256,
+          "size_bytes": 13259204,
+          "sha256": "58633aaf83b323926d3eec439a99466e44e1b8110e322237e0873cdbb23c652e"
+        },
+        {
+          "path": "train/0003.npz",
+          "samples": 256,
+          "size_bytes": 13229706,
+          "sha256": "6c7d64ea3666fddabb78ca0e95dd6ccdee57596ff9fba28ddb80cb8d3d7a2126"
+        },
+        {
+          "path": "train/0004.npz",
+          "samples": 256,
+          "size_bytes": 13238778,
+          "sha256": "d7a57bc7f3b8984bac06301e0dd5d482328525915d48c1894d59f1fe5159171f"
+        },
+        {
+          "path": "train/0005.npz",
+          "samples": 256,
+          "size_bytes": 13249902,
+          "sha256": "b4386bffcdc2c4b064759a778f81445e0248cc33293cabd62c2b2d4c93a96ba1"
+        },
+        {
+          "path": "train/0006.npz",
+          "samples": 256,
+          "size_bytes": 13237969,
+          "sha256": "71302b1a9c8fbd9143cb88156a8d5e331d273be0698d364c864c0782568b9fe7"
+        },
+        {
+          "path": "train/0007.npz",
+          "samples": 256,
+          "size_bytes": 13231339,
+          "sha256": "65a0d7a9c27582de5a98cd300e2a39a3d8609cdcefd2a13f9ed7ac4a293e5d40"
+        },
+        {
+          "path": "train/0008.npz",
+          "samples": 256,
+          "size_bytes": 13245590,
+          "sha256": "38a5d69894c97170d03369a4a5ef269999a67a0147dde7fbe62ac1f6762a9f5e"
+        },
+        {
+          "path": "train/0009.npz",
+          "samples": 256,
+          "size_bytes": 13226818,
+          "sha256": "ded06f2698be6ed5e29c0e85ed449c4d5383ef169a8df765a64e413a62676e8b"
+        },
+        {
+          "path": "train/0010.npz",
+          "samples": 256,
+          "size_bytes": 13234296,
+          "sha256": "5e254f115e88e511accca33582ceb73ea89cbddcec1041fb4164972eecdb0003"
+        },
+        {
+          "path": "train/0011.npz",
+          "samples": 256,
+          "size_bytes": 13248616,
+          "sha256": "ab04e07b6e6eeaf2fadf2126eecec1e3bcc69a25b0146a1d186deb3cbb36b022"
+        },
+        {
+          "path": "train/0012.npz",
+          "samples": 256,
+          "size_bytes": 13242656,
+          "sha256": "33186a4ad008ed42a53fdca8495f62eddf551779ed5c6484d18fca63da0059c0"
+        },
+        {
+          "path": "train/0013.npz",
+          "samples": 256,
+          "size_bytes": 13235364,
+          "sha256": "153dcfb4165695ba3a4744553149a5e85fbb6ac191d9327fb305d72d86e197be"
+        },
+        {
+          "path": "train/0014.npz",
+          "samples": 256,
+          "size_bytes": 13248522,
+          "sha256": "d378edaf3e618a60922fa98a5090483738fa9c4c99dbe2acde763b7ecea43de7"
+        },
+        {
+          "path": "train/0015.npz",
+          "samples": 256,
+          "size_bytes": 13221563,
+          "sha256": "e481c868e575ad101eb4cf9e228eac8996c753aed4464aaa83c2ac41a6ff8f45"
+        }
+      ]
+    },
+    "val": {
+      "num_shards": 4,
+      "num_samples": 1024,
+      "D_over_r0_counts": {
+        "0.0": 86,
+        "0.5": 172,
+        "1.0": 254,
+        "1.5": 254,
+        "2.0": 258
+      },
+      "files": [
+        {
+          "path": "val/0000.npz",
+          "samples": 256,
+          "size_bytes": 13237101,
+          "sha256": "4ec0779fe3808441f467ff7117a09c47d227c4f9875c7299c3db96b9c23f8cec"
+        },
+        {
+          "path": "val/0001.npz",
+          "samples": 256,
+          "size_bytes": 13242095,
+          "sha256": "a293fc4e143799908afa8a82c0f1ef983b0f1e949d73ed2eba0c0ce711f5f99f"
+        },
+        {
+          "path": "val/0002.npz",
+          "samples": 256,
+          "size_bytes": 13231547,
+          "sha256": "d23887742df292cce69c2163f039c9bea80158ace5220cb920398f09600c4c15"
+        },
+        {
+          "path": "val/0003.npz",
+          "samples": 256,
+          "size_bytes": 13232980,
+          "sha256": "6aacd861b170a7a827625c57b108d3e6636cffe0b4c62b28e94068fd87cb021f"
+        }
+      ]
+    },
+    "test": {
+      "num_shards": 4,
+      "num_samples": 1024,
+      "D_over_r0_counts": {
+        "0.0": 86,
+        "0.5": 172,
+        "1.0": 258,
+        "1.5": 256,
+        "2.0": 252
+      },
+      "files": [
+        {
+          "path": "test/0000.npz",
+          "samples": 256,
+          "size_bytes": 13237855,
+          "sha256": "887a41b9e4abe18e37a1a0cf8046783a3af0dd77312e9c9a7634ee99f609bb4a"
+        },
+        {
+          "path": "test/0001.npz",
+          "samples": 256,
+          "size_bytes": 13229415,
+          "sha256": "7ada886c85dfa435033185ade29992d68354d54b8ee170e0fa5a62fcfddd3c88"
+        },
+        {
+          "path": "test/0002.npz",
+          "samples": 256,
+          "size_bytes": 13252816,
+          "sha256": "ab9498e21fce8f36f7c0928528fbc132a77240664b2d0683a394dafbf64bc103"
+        },
+        {
+          "path": "test/0003.npz",
+          "samples": 256,
+          "size_bytes": 13225540,
+          "sha256": "443adfae82982b75b00417fc2b195abdc1d14478b2d806d59b4fb73ed1866068"
+        }
+      ]
+    }
+  }
+}
