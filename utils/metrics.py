@@ -35,6 +35,11 @@ def circular_rmse(pred: torch.Tensor, true: torch.Tensor) -> float:
     return float(torch.sqrt(torch.mean(err * err)).item())
 
 
+def mean_sample_circular_rmse(pred: torch.Tensor, true: torch.Tensor) -> float:
+    """Mean of per-sample circular RMSE across samples (paper Table 1/2 convention)."""
+    return float(_per_sample_rmse(circular_error(pred, true)).mean().item())
+
+
 def circular_mae(pred: torch.Tensor, true: torch.Tensor) -> float:
     return float(torch.mean(torch.abs(circular_error(pred, true))).item())
 
@@ -94,6 +99,7 @@ def compute_metrics(
     true_phi = true_phi.detach().cpu().float()
     summary: dict[str, Any] = {
         "num_samples": int(pred_phi.shape[0]),
+        "mean_sample_circular_rmse": mean_sample_circular_rmse(pred_phi, true_phi),
         "circular_rmse": circular_rmse(pred_phi, true_phi),
         "circular_mae": circular_mae(pred_phi, true_phi),
         "twin_aware_rmse": twin_aware_rmse(pred_phi, true_phi, n_elements),
@@ -111,6 +117,7 @@ def compute_metrics(
                 t_sub = true_phi[mask]
                 by_level[f"{lvl:g}"] = {
                     "num_samples": int(mask.sum().item()),
+                    "mean_sample_circular_rmse": mean_sample_circular_rmse(p_sub, t_sub),
                     "circular_rmse": circular_rmse(p_sub, t_sub),
                     "circular_mae": circular_mae(p_sub, t_sub),
                     "twin_aware_rmse": twin_aware_rmse(p_sub, t_sub, n_elements),

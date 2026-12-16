@@ -24,6 +24,9 @@ All three models take a single $128 \times 128$ focal-plane intensity image toge
 
 ```text
 .
+├── checkpoints/
+│   ├── bca_vit.pt           # Pretrained BCA-ViT weights (9.54 MiB)
+│   └── dm_vit.pt            # Pretrained DM-ViT weights (3.83 MiB)
 ├── configs/
 │   ├── bca_vit.yaml         # BCA-ViT hyperparameters
 │   ├── dm_vit.yaml          # DM-ViT hyperparameters
@@ -63,6 +66,17 @@ A representative lossless `float32` subset is included under `data/dataset/` (`4
 
 Because the full-scale corpus (262,144 training / 16,384 validation / 32,768 test samples; ~15.1 GB compressed) exceeds GitHub's repository size limit, it will be hosted externally (Hugging Face Datasets / Zenodo) in the identical sharded `.npz` format and can be plugged directly into `--data-dir`.
 
+## Pretrained Checkpoints
+
+Pretrained weights trained on the full 262,144-sample corpus are provided under `checkpoints/` for immediate evaluation and inference. Below are their verified metrics on the included 1,024-sample `data/dataset/test` subset:
+
+| Model | Checkpoint | Size | Mean Sample Circ. RMSE (rad) | Pooled Circ. RMSE (rad) | Twin-Aware RMSE (rad) | Twin-Mode Fraction | Phase Coherence | SHA-256 |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| **BCA-ViT** | `checkpoints/bca_vit.pt` | 9.54 MiB | 0.2283 | 0.2666 | 0.2274 | 0.0059 | 0.9796 | `a9482eb6e78a384c7b225976fcc4bfed74ac5fb3479315fdfa0ef582eeac5eed` |
+| **DM-ViT** | `checkpoints/dm_vit.pt` | 3.83 MiB | 0.2972 | 0.3506 | 0.2937 | 0.0176 | 0.9652 | `895ed271e537cec1cbce9f6585c51f38ad7ebaba31b892df9fc1396529a15f81` |
+
+> **Note:** Pretrained weights for **DM-ResNet** are not currently included; you can train DM-ResNet from scratch using `configs/dm_resnet.yaml`.
+
 ## Usage
 
 ### Training
@@ -84,11 +98,11 @@ Optional overrides include `--epochs`, `--batch-size`, `--lr`, `--amp {none,bf16
 
 ### Inference & Evaluation
 
-Evaluate a trained checkpoint on the `test` split (or any custom `.npz` file via `--input-npz`) and optionally export predictions and benchmark single-frame latency:
+Evaluate a pretrained or newly trained checkpoint on the `test` split (or any custom `.npz` file via `--input-npz`) and optionally export predictions and benchmark single-frame latency:
 
 ```bash
 python infer.py \
-  --checkpoint outputs/bca_vit/best.pt \
+  --checkpoint checkpoints/bca_vit.pt \
   --data-dir data/dataset \
   --split test \
   --save-preds outputs/bca_vit/test_preds.npz \

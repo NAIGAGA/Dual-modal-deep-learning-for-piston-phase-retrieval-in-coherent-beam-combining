@@ -37,8 +37,8 @@ def load_config_and_state(
     ckpt_path: Path, config_path: Path | None, device: torch.device
 ) -> tuple[dict[str, Any], dict[str, torch.Tensor]]:
     ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
-    if isinstance(ckpt, dict) and "model_state_dict" in ckpt:
-        state = ckpt["model_state_dict"]
+    if isinstance(ckpt, dict) and ("model_state_dict" in ckpt or "model" in ckpt):
+        state = ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt["model"]
         cfg = ckpt.get("config")
     else:
         state = ckpt
